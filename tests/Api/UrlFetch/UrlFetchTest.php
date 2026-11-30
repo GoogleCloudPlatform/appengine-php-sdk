@@ -129,4 +129,34 @@ class UrlFetchTest extends ApiProxyTestBase
         $this->assertEquals($resp, $result);
         $this->assertEquals($resp->getContentwastruncated(), $allowTruncated);
     }
+
+    public function testHttpsFetchValidatesCertificateByDefault(): void
+    {
+        $urlfetch = new UrlFetch();
+        $url = 'https://www.google.com';
+        $req = new URLFetchRequest();
+        $resp = new URLFetchResponse();
+        $req->setUrl($url);
+        $req->setMethod(RequestMethod::GET);
+        $req->setFollowredirects(true);
+        $req->setMustvalidateservercertificate(true);
+        $this->apiProxyMock->expectCall('urlfetch', 'Fetch', $req, $resp);
+        $result = $urlfetch->fetch($url, 'GET');
+        $this->assertEquals($resp, $result);
+    }
+
+    public function testHttpsFetchCanDisableCertificateValidation(): void
+    {
+        $urlfetch = new UrlFetch();
+        $url = 'https://www.google.com';
+        $req = new URLFetchRequest();
+        $resp = new URLFetchResponse();
+        $req->setUrl($url);
+        $req->setMethod(RequestMethod::GET);
+        $req->setFollowredirects(true);
+        $req->setMustvalidateservercertificate(false);
+        $this->apiProxyMock->expectCall('urlfetch', 'Fetch', $req, $resp);
+        $result = $urlfetch->fetch($url, 'GET', [], '', true, true, 0.0, false);
+        $this->assertEquals($resp, $result);
+    }
 }

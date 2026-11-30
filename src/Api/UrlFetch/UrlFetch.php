@@ -127,7 +127,7 @@ final class UrlFetch
         bool $allowTruncated = true,
         bool $followRedirects = true,
         float $deadline = 0.0,
-        bool $validateCertificate = false
+        bool $validateCertificate = true
     ): URLFetchResponse {
         if (strncmp($url, 'http://', 7) !== 0 && strncmp($url, 'https://', 8) !== 0) {
             throw new Exception('URL input must use http:// or https://');
