@@ -133,11 +133,6 @@ final class UrlFetch
             throw new Exception('URL input must use http:// or https://');
         }
 
-        // Only allow validate certificate for https requests.
-        if (strncmp($url, 'http://', 7) === 0) {
-            $validateCertificate = false;
-        }
-    
         $req = new URLFetchRequest();
         $resp = new URLFetchResponse();
 

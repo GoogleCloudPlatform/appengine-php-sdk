@@ -41,7 +41,7 @@ class UrlFetchStreamTest extends ApiProxyTestBase
         $req->setUrl($url);
         $req->setMethod(RequestMethod::POST);
         $req->setFollowredirects(true);
-        $req->setMustvalidateservercertificate(false);
+        $req->setMustvalidateservercertificate(true);
         $header = $req->addHeader();
         $header->setKey('key');
         $header->setValue('value');
@@ -72,7 +72,7 @@ class UrlFetchStreamTest extends ApiProxyTestBase
         $req->setUrl($url);
         $req->setMethod(RequestMethod::POST);
         $req->setFollowredirects(true);
-        $req->setMustvalidateservercertificate(false);
+        $req->setMustvalidateservercertificate(true);
         $header = $req->addHeader();
         $header->setKey('key');
         $header->setValue('value');
@@ -103,7 +103,7 @@ class UrlFetchStreamTest extends ApiProxyTestBase
         $req->setUrl($url);
         $req->setMethod(RequestMethod::POST);
         $req->setFollowredirects(true);
-        $req->setMustvalidateservercertificate(false);
+        $req->setMustvalidateservercertificate(true);
         $header = $req->addHeader();
         $header->setKey('Content-Type');
         $header->setValue('application/octet-stream');
@@ -161,7 +161,7 @@ class UrlFetchStreamTest extends ApiProxyTestBase
         $req->setUrl($url);
         $req->setMethod(RequestMethod::POST);
         $req->setFollowredirects(true);
-        $req->setMustvalidateservercertificate(false);
+        $req->setMustvalidateservercertificate(true);
         $req->setPayload($payload);
         $this->apiProxyMock->expectCall('urlfetch', 'Fetch', $req, $resp);
         // Result.
@@ -189,7 +189,7 @@ class UrlFetchStreamTest extends ApiProxyTestBase
         $req->setUrl($url);
         $req->setMethod(RequestMethod::POST);
         $req->setFollowredirects(true);
-        $req->setMustvalidateservercertificate(false);
+        $req->setMustvalidateservercertificate(true);
         $req->setDeadline($deadline);
         $this->apiProxyMock->expectCall('urlfetch', 'Fetch', $req, $resp);
         // Result.
@@ -217,7 +217,7 @@ class UrlFetchStreamTest extends ApiProxyTestBase
         $req->setUrl($url);
         $req->setMethod(RequestMethod::GET);
         $req->setFollowredirects(true);
-        $req->setMustvalidateservercertificate(false);
+        $req->setMustvalidateservercertificate(true);
         $req->setDeadline($deadline);
         $this->apiProxyMock->expectCall('urlfetch', 'Fetch', $req, $resp);
         // Result.
